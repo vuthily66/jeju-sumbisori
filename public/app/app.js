@@ -207,31 +207,32 @@
       : `<span class="${cls}" aria-hidden="true">${esc(s.emoji || '📍')}</span>`;
   }
 
-  // ── 해설사 캐릭터: 상황별 포즈 그림 (img/guide/*.png, 원본 캐릭터 시트에서 배경을 지워 잘라 냄) ──
-  //   welcome 환영·도착 인사 | explain 해설 중(입이 움직임) | point 길 안내·걷는 중 | caution 주의·당부
-  // 해설 중 입 모양: explain 그림의 입 자리에 피부색 판을 덮고 그 위에 입을 그려 벌렸다 닫았다 함 (mouth = 그림 픽셀 기준 x, y, 폭, 높이)
+  // ── 해설사 캐릭터: 숨비 가이드(해녀) 상황별 포즈 그림 ──
+  //   img/guide/*.png = img/guide/character-sheet.webp 에서 배경을 지워 잘라 냄
+  //   welcome 환영·도착 인사(두 팔 벌림) | explain 해설 중(지도 들고 말하기) | point 길 안내·걷는 중 | caution 주의·당부(차렷)
+  // mouth: 입 움직임 덧그림 (그림 픽셀 x, y, 폭, 높이). 숨비 가이드 그림은 입이 이미 열려 있어 쓰지 않음
   const GUIDE = {
-    welcome: { w: 392, h: 566 },
-    explain: { w: 438, h: 568, mouth: [165, 239, 28, 32], skin: '#fad6b9' },
-    point: { w: 290, h: 350 },
-    caution: { w: 269, h: 324 },
-    // 미니 돌하르방 (사진 찍기 화면): 꼬옥 안기 · 하늘 가리키기 · 쉿
-    'dol-hug': { w: 93, h: 174 },
-    'dol-wave': { w: 90, h: 115 },
-    'dol-shh': { w: 89, h: 118 },
+    welcome: { w: 287, h: 270 },
+    explain: { w: 198, h: 310 },
+    point: { w: 271, h: 272 },
+    caution: { w: 174, h: 397 },
+    // 친구 돌멩이 (사진 찍기 화면): 두 팔 벌리기 · 손 흔들기 · 웃기 — 옛 id(dol-*)를 그대로 씀
+    'dol-hug': { w: 122, h: 123 },
+    'dol-wave': { w: 98, h: 103 },
+    'dol-shh': { w: 126, h: 106 },
   };
   // ── 날씨·시간대 소품 (js/mood.js 가 정한 props 를 캐릭터 위에 얹음) ──
   // 기준점(그림 폭·높이에 대한 비율): face 얼굴 가운데 · fw 얼굴 폭(그림 폭 대비) · top 모자 꼭대기
   //   neck 목 · hang 초롱을 매다는 곳(손끝·지팡이 끝) · grip 부채 쥐는 손
-  // 사람 캐릭터는 피부색 영역을 재서 잡았고, 돌하르방은 그림을 보고 잡음
+  // 그림을 보고 잡은 값 (숨비 가이드 그림 기준)
   const ANCHOR = {
-    welcome: { face: [0.482, 0.39], fw: 0.41, top: [0.5, 0.06], neck: [0.49, 0.535], hang: [0.89, 0.5], grip: [0.89, 0.52] },
-    explain: { face: [0.41, 0.39], fw: 0.37, top: [0.42, 0.06], neck: [0.41, 0.535], hang: [0.875, 0.33], grip: [0.76, 0.55] },
-    point: { face: [0.54, 0.395], fw: 0.35, top: [0.55, 0.07], neck: [0.535, 0.54], hang: [0.08, 0.34], grip: [0.885, 0.56] },
-    caution: { face: [0.535, 0.45], fw: 0.4, top: [0.55, 0.07], neck: [0.535, 0.615], hang: [0.105, 0.66], grip: [0.105, 0.68] },
-    'dol-hug': { face: [0.5, 0.36], fw: 0.72, top: [0.5, 0.04], neck: [0.5, 0.52], hang: [0.96, 0.5], grip: [0.98, 0.72] },
-    'dol-wave': { face: [0.62, 0.43], fw: 0.56, top: [0.62, 0.06], neck: [0.6, 0.62], hang: [0.14, 0.06], grip: [0.14, 0.12] },
-    'dol-shh': { face: [0.6, 0.44], fw: 0.56, top: [0.6, 0.07], neck: [0.6, 0.64], hang: [0.2, 0.32], grip: [0.2, 0.36] },
+    welcome: { face: [0.505, 0.37], fw: 0.45, top: [0.5, 0.05], neck: [0.52, 0.57], hang: [0.9, 0.39], grip: [0.9, 0.42] },
+    explain: { face: [0.57, 0.43], fw: 0.55, top: [0.6, 0.06], neck: [0.58, 0.6], hang: [0.93, 0.62], grip: [0.9, 0.72] },
+    point: { face: [0.44, 0.37], fw: 0.44, top: [0.42, 0.04], neck: [0.45, 0.56], hang: [0.96, 0.33], grip: [0.93, 0.36] },
+    caution: { face: [0.49, 0.3], fw: 0.66, top: [0.5, 0.03], neck: [0.5, 0.44], hang: [0.08, 0.68], grip: [0.85, 0.69] },
+    'dol-hug': { face: [0.45, 0.5], fw: 0.6, top: [0.45, 0.04], neck: [0.45, 0.72], hang: [0.92, 0.72], grip: [0.92, 0.78] },
+    'dol-wave': { face: [0.5, 0.48], fw: 0.6, top: [0.5, 0.04], neck: [0.5, 0.7], hang: [0.92, 0.4], grip: [0.92, 0.46] },
+    'dol-shh': { face: [0.5, 0.5], fw: 0.58, top: [0.5, 0.04], neck: [0.5, 0.72], hang: [0.93, 0.35], grip: [0.93, 0.4] },
   };
   const INKP = '#3b2414';
   const SVGNS = 'xmlns="http://www.w3.org/2000/svg"';
@@ -355,10 +356,10 @@
 
   // ── 캐릭터 꾸미기 (모자 · 머리 위 새 · 소품) ──
   // · 해금한 아이템(owned)과 착용(equip)을 이 기기에 저장. 바꾸면 해설사가 나오는 모든 화면에 바로 반영
-  // · 새를 바꾸면 원래 그림의 참새를 지운 그림(*-nobird.png)을 쓰고 그 자리에 새 그림을 올림
+  // · 숨비 가이드 그림엔 새가 없어서 새는 모두 그림 위에 덧그림 (기본은 새 없음)
   const Closet = (() => {
     const ITEMS = window.CLOSET_ITEMS || [];
-    const DEF = { hat: 'leaf', bird: 'sparrow', prop: 'noprop' };
+    const DEF = { hat: 'leaf', bird: 'nobird', prop: 'noprop' };
     const load = () => {
       let v = null;
       try { v = JSON.parse(localStorage.getItem('closet') || 'null'); } catch (e) {}
@@ -385,7 +386,8 @@
 
   // 꾸미기 아이템 그림 (메뉴 썸네일과 캐릭터 위 그림에 같이 씀)
   const CLOSET_SVG = {
-    leaf: `<svg ${SVGNS} viewBox="0 0 60 40"><path d="M6 32Q30 4 54 32Z" fill="#d18b3c" stroke="${INKP}" stroke-width="2"/>${[[14, 22, -30], [24, 15, -10], [36, 15, 12], [46, 22, 30], [30, 10, 0]].map(([x, y, a]) => `<ellipse cx="${x}" cy="${y}" rx="8" ry="4" transform="rotate(${a} ${x} ${y})" fill="#6a9a42" stroke="#3f5f2a" stroke-width="1.2"/>`).join('')}</svg>`,
+    // 기본 모습: 숨비 가이드가 머리에 올린 분홍 테 물안경 (그림에 이미 있어서 덧그리지 않음, 메뉴 썸네일용)
+    leaf: `<svg ${SVGNS} viewBox="0 0 60 40"><path d="M2 20H58" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/>${[17, 43].map((x) => `<ellipse cx="${x}" cy="20" rx="13" ry="11" fill="#e88c96" stroke="#2b2b2b" stroke-width="2"/><ellipse cx="${x}" cy="20" rx="9.5" ry="7.5" fill="rgba(200,230,245,.9)"/>`).join('')}</svg>`,
     canola: `<svg ${SVGNS} viewBox="0 0 120 44"><path d="M8 34Q60 8 112 34" stroke="#5d8a2c" stroke-width="3" fill="none"/>${[[12, 32], [26, 24], [42, 18], [60, 16], [78, 18], [94, 24], [108, 32]].map(([x, y], i) => `<g transform="translate(${x} ${y}) rotate(${i * 25})"><circle cx="0" cy="-5" r="4.2" fill="#f7d633"/><circle cx="5" cy="0" r="4.2" fill="#f7d633"/><circle cx="0" cy="5" r="4.2" fill="#f7d633"/><circle cx="-5" cy="0" r="4.2" fill="#f7d633"/><circle r="2.6" fill="#e59b12"/></g>`).join('')}</svg>`,
     camellia: `<svg ${SVGNS} viewBox="0 0 100 60"><path d="M14 44Q22 26 40 30Q30 44 14 44ZM86 44Q78 26 60 30Q70 44 86 44Z" fill="#2f6b34" stroke="#1d4422" stroke-width="1.5"/>${[[30, 32, 13], [52, 24, 16], [72, 34, 12]].map(([x, y, r]) => `<g transform="translate(${x} ${y})">${[0, 72, 144, 216, 288].map((a) => `<ellipse cx="0" cy="${-r * 0.55}" rx="${r * 0.55}" ry="${r * 0.6}" transform="rotate(${a})" fill="#d8283c" stroke="#8e1424" stroke-width="1.2"/>`).join('')}<circle r="${r * 0.35}" fill="#f6d03d" stroke="#c99a12" stroke-width="1"/></g>`).join('')}</svg>`,
     // 해녀 물안경 (왕눈): 동그란 큰 유리 하나 + 고무 끈
@@ -406,7 +408,7 @@
     mulgudeok: `<svg ${SVGNS} viewBox="0 0 64 72"><path d="M24 14H40V20Q50 24 50 36Q50 44 44 48H20Q14 44 14 36Q14 24 24 20Z" fill="#a8613a" stroke="${INKP}" stroke-width="2" stroke-linejoin="round"/><rect x="25" y="9" width="14" height="6" rx="2" fill="#8a4d2c" stroke="${INKP}" stroke-width="1.8"/><path d="M20 28Q32 24 44 28" stroke="#c98258" stroke-width="2.5" fill="none" stroke-linecap="round"/>
       <path d="M6 40H58L54 70H10Z" fill="#d9b36a" stroke="${INKP}" stroke-width="2" stroke-linejoin="round"/>${[46, 53, 60, 67].map((y) => `<path d="M${7 + (y - 40) * 0.13} ${y}H${57 - (y - 40) * 0.13}" stroke="#a8823c" stroke-width="1.5"/>`).join('')}${[14, 22, 30, 38, 46, 54].map((x) => `<path d="M${x} 40L${x + (32 - x) * 0.08} 70" stroke="#a8823c" stroke-width="1.3"/>`).join('')}</svg>`,
   };
-  // 꾸미기 아이템을 캐릭터 기준점에 얹기 (참새·잎사귀 모자·소품 없음은 원래 그림 그대로라 안 그림)
+  // 꾸미기 아이템을 캐릭터 기준점에 얹기 (기본 모습 leaf · 새 없음 · 소품 없음은 원래 그림 그대로라 안 그림)
   function closetHtml(pose, look) {
     const A = ANCHOR[pose], C = CLOSET_PLACE[pose];
     if (!A || !C) return '';
@@ -415,16 +417,16 @@
     if (look.hat === 'canola') out.push(el('canola', A.top[0], A.top[1] + 0.075, fw * 1.45, -50, -60));
     if (look.hat === 'camellia') out.push(el('camellia', A.top[0] - fw * 0.3, A.top[1] + 0.075, fw * 0.9, -50, -55)); // 새가 앉은 오른쪽을 피해 왼쪽에
     if (look.hat === 'goggles') out.push(el('goggles', fx, C.brow, fw * 1.05, -50, -62));
-    if (look.bird === 'bulbul' || look.bird === 'whiteeye') out.push(el(look.bird, C.perch[0], C.perch[1], C.pw, -50, -100));
+    if (look.bird === 'sparrow' || look.bird === 'bulbul' || look.bird === 'whiteeye') out.push(el(look.bird, C.perch[0], C.perch[1], C.pw, -50, -100));
     if (look.prop === 'gyul' || look.prop === 'mulgudeok') out.push(el(look.prop, C.side[0], C.side[1], fw * (look.prop === 'gyul' ? 0.72 : 0.8), -50, -70));
     return out.join('');
   }
-  // 포즈마다: perch 새 발 자리(원래 참새가 앉은 곳) · pw 새 폭 · brow 이마(모자 챙 아래) · side 소품 드는 곳
+  // 포즈마다: perch 새 발 자리(머리 꼭대기 물안경 위) · pw 새 폭 · brow 이마(물안경 자리) · side 소품 드는 곳
   const CLOSET_PLACE = {
-    welcome: { perch: [0.694, 0.124], pw: 0.24, brow: 0.27, side: [0.22, 0.8] },
-    explain: { perch: [0.605, 0.12], pw: 0.22, brow: 0.27, side: [0.2, 0.78] },
-    point: { perch: [0.728, 0.126], pw: 0.21, brow: 0.28, side: [0.32, 0.8] },
-    caution: { perch: [0.755, 0.136], pw: 0.25, brow: 0.315, side: [0.16, 0.9] },
+    welcome: { perch: [0.6, 0.1], pw: 0.2, brow: 0.2, side: [0.2, 0.92] },
+    explain: { perch: [0.68, 0.1], pw: 0.27, brow: 0.24, side: [0.2, 0.9] },
+    point: { perch: [0.5, 0.1], pw: 0.2, brow: 0.2, side: [0.18, 0.95] },
+    caution: { perch: [0.58, 0.07], pw: 0.3, brow: 0.15, side: [0.12, 0.78] },
   };
 
   function guideSprite(pose, { props = true } = {}) {
@@ -435,10 +437,9 @@
         <ellipse cx="14" cy="16" rx="14" ry="16" fill="${p.skin}"/>
         <g class="g-lips"><ellipse cx="14" cy="16" rx="7.5" ry="9.5" fill="#c4473f" stroke="#3b2414" stroke-width="1.8"/><ellipse cx="14" cy="21.5" rx="4.6" ry="3" fill="#f08a80"/></g>
       </svg>` : '';
-    // 사람 해설사는 꾸미기 아이템 반영 (돌하르방은 그대로)
+    // 사람 해설사는 꾸미기 아이템 반영 (돌멩이 친구는 그대로)
     const look = CLOSET_PLACE[pose] ? Closet.look() : null;
-    const file = look && look.bird !== 'sparrow' ? `${pose}-nobird` : pose;
-    return `<span class="g-sprite g-${pose}" style="aspect-ratio:${p.w}/${p.h}"><img src="../img/guide/${file}.png" alt="" draggable="false" />${mouth}${look ? closetHtml(pose, look) : ''}${props ? propsHtml(pose, curProps()) : ''}</span>`;
+    return `<span class="g-sprite g-${pose}" style="aspect-ratio:${p.w}/${p.h}"><img src="../img/guide/${pose}.png" alt="" draggable="false" />${mouth}${look ? closetHtml(pose, look) : ''}${props ? propsHtml(pose, curProps()) : ''}</span>`;
   }
 
   const ICON = {
@@ -735,7 +736,7 @@
       render: () => StampTour.screen(),
     },
 
-    // 해설사랑 한 컷 (#/camera): 카메라 화면 위에 해설사와 미니 돌하르방이 나와 포즈를 취함
+    // 해설사랑 한 컷 (#/camera): 카메라 화면 위에 숨비 가이드와 돌멩이 친구이 나와 포즈를 취함
     camera: {
       render: () => Camera.screen(),
       enter: () => Camera.enter(),
@@ -1948,7 +1949,7 @@
   })();
 
   // ── 해설사랑 한 컷: 카메라 + 포즈 취하는 캐릭터 ─────────
-  // · 카메라(기본: 셀카)를 켜면 해설사와 미니 돌하르방이 화면 아래에서 통통 튀어 올라와 인사함
+  // · 카메라(기본: 셀카)를 켜면 숨비 가이드와 돌멩이 친구이 화면 아래에서 통통 튀어 올라와 인사함
   // · 캐릭터를 끌어서 옮기고, 두 손가락(또는 마우스 휠)으로 크기를 바꾸고, 톡 누르면 다음 포즈로
   // · 셔터(3초 타이머 가능) → 카메라 화면 + 캐릭터 + 날짜 도장을 한 장으로 합쳐서 저장·공유
   // · 카메라를 쓸 수 없으면(권한 거부, 카메라 없음) 마을 사진 위에서 똑같이 꾸며 볼 수 있음
@@ -3294,7 +3295,7 @@
       ctx.drawImage(im, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
       ctx.restore();
     }
-    // 사진: 마지막으로 찍은 '해설사랑 한 컷', 없으면 해설사 + 돌하르방 기본 그림
+    // 사진: 마지막으로 찍은 '해설사랑 한 컷', 없으면 숨비 가이드 + 돌멩이 친구 기본 그림
     async function photo(ctx, x, y, w, h) {
       let src = null;
       try { src = localStorage.getItem('lastPhoto'); } catch (e) {}
