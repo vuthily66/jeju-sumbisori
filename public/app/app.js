@@ -1567,6 +1567,26 @@
     }).join('');
   }
 
+  // ── 명소 영상 (유튜브 공식 채널, 누르면 그 자리에서 재생) ──
+  const vtitle = (v) => v[lang] || v.en || v.ko;
+  function videosHtml(s) {
+    const list = (s.videos || []).map((id) => [id, VIDEOS[id]]).filter(([, v]) => v);
+    if (!list.length) return '';
+    return `
+      <h2>${esc(t('spot.video'))}</h2>
+      <div class="sd-videos">${list.map(([id, v]) => `
+        <figure class="sd-video">
+          <button class="sd-vthumb" data-action="play-video" data-id="${esc(id)}" aria-label="${esc(t('spot.videoPlay'))}: ${esc(vtitle(v))}">
+            <img src="https://i.ytimg.com/vi/${esc(v.yt)}/hqdefault.jpg" alt="" loading="lazy" />
+            <span class="sd-vplay" aria-hidden="true"></span>
+            <span class="sd-vlen">${esc(t('unit.min', { n: v.min }))}</span>
+          </button>
+          <figcaption><strong>${esc(vtitle(v))}</strong><span>${esc(v.by)} · YouTube</span></figcaption>
+        </figure>`).join('')}
+        <p class="sd-vnote">${esc(t('spot.videoNote'))}</p>
+      </div>`;
+  }
+
   // ── 명소 상세 ─────────────────────────────
   function spotDetail(s) {
     const cat = CATEGORIES.find((c) => c.id === s.category);
@@ -1599,6 +1619,7 @@
               </aside>` : ''}
             <h2>${esc(t('spot.story'))}</h2>
             <p class="sd-story">${esc(s.narration || s.short)}</p>
+            ${videosHtml(s)}
             ${inCourses.length ? `
               <h2>${esc(t('spot.inCourses'))}</h2>
               <div class="sd-courses">${inCourses.map((c) => `
@@ -1806,6 +1827,19 @@
     else if (d.action === 'lang') openLangSheet();
     else if (d.action === 'back') { if (history.length > 1) history.back(); else navigate('home'); }
     else if (d.action === 'zoom-photo') openPhoto(spotById(d.id));
+    else if (d.action === 'play-video') {
+      // 썸네일을 누를 때만 유튜브 플레이어를 불러옴 (그 전엔 유튜브에 아무것도 요청하지 않음)
+      const v = VIDEOS[d.id];
+      if (!v) return;
+      Narrator.stop(); // 해설과 영상 소리가 겹치지 않게
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.yt)}?autoplay=1&rel=0&playsinline=1&hl=${lang}`;
+      f.title = vtitle(v);
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.className = 'sd-vframe';
+      el.replaceWith(f);
+    }
     else if (d.action === 'show-on-map') { mapSelected = d.id; mapCategory = 'all'; mapFocus = true; navigate('map'); }
     else if (d.action === 'todo') toast(t('toast.soon'));
     else if (d.action && d.action.startsWith('cam-')) Camera.action(d.action, el);

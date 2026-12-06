@@ -39,6 +39,9 @@ window.SPOTS = [
     detail: '해녀의 역사·생활·신앙·공동체를 전시하는 박물관으로, 입구에 해녀항일운동기념탑이 있습니다. 관람 09:00~18:00, 매주 월요일 휴관 (공식 사이트 기준).',
     duration: 50,
     lat: 33.52428, lng: 126.86291, // 비짓제주 좌표
+    image: 'img/spots/museum.jpg',
+    credit: '사진: Vanbasten 23 · CC BY-SA 3.0 · Wikimedia Commons',
+    videos: ['sumbiTrail'],
   },
   {
     id: 'samsindang',
@@ -81,6 +84,8 @@ window.SPOTS = [
     detail: '면수동 사거리부터 별방진까지 약 2km 이어지는 돌담 밭길입니다. 해녀들이 밭일을 하러 오가던 길입니다.',
     duration: 30,
     lat: 33.523, lng: 126.882, approx: true, // 길 중간점
+    image: 'img/spots/batdam.jpg',
+    credit: '사진: 세화 일대의 밭담 — Sgroey · CC BY-SA 4.0 · Wikimedia Commons',
   },
   {
     id: 'byeolbangjin',
@@ -123,6 +128,7 @@ window.SPOTS = [
     detail: '규모가 큰 돌담형 불턱으로 내부를 둘로 나누던 담이 남아 있습니다. 불턱은 지금 제주에 30여 곳이 남아 있습니다.',
     duration: 5,
     lat: 33.5265, lng: 126.883, approx: true,
+    videos: ['bulteok'],
   },
   {
     id: 'mojindari',
@@ -137,6 +143,7 @@ window.SPOTS = [
     detail: '해녀들이 지금도 이용하는 불턱으로, 입구의 1.2m 돌담이 바람을 막습니다.',
     duration: 5,
     lat: 33.5268, lng: 126.88, approx: true,
+    videos: ['bulteok'],
   },
   {
     id: 'seongchang',
@@ -207,8 +214,22 @@ window.SPOTS = [
     detail: '길가 쪽 여자물통, 바다 쪽 남자물통으로 나뉜 용천수입니다. 만조 때는 잠기니 간조 무렵에 보세요.',
     duration: 5,
     lat: 33.5258, lng: 126.8618, approx: true,
+    image: 'img/spots/sehwa-sea.jpg',
+    credit: '사진: 해녀박물관 전망대에서 본 세화 바다 — Sgroey · CC BY-SA 4.0 · Wikimedia Commons',
   },
 ];
+
+// 명소 화면의 '영상으로 보기' (유튜브 공식 채널 영상을 퍼가기 플레이어로 재생, 파일은 앱에 넣지 않음)
+window.VIDEOS = {
+  sumbiTrail: {
+    yt: 'SUYOwupF7XM', min: 7, by: '해녀박물관 (HAENYEO MUSEUM)',
+    ko: '제주 숨비소리길 (영어 자막)', en: 'Jeju Sumbisori Trail (English subtitles)', zh: '济州 Sumbisori 小路（英文字幕）', ja: '済州スムビソリの道（英語字幕）', vi: 'Đường Sumbisori Jeju (phụ đề tiếng Anh)',
+  },
+  bulteok: {
+    yt: 'Y1D_MMn4UNw', min: 4, by: '해녀박물관',
+    ko: '숨비소리 — 해녀박물관 불턱 영상', en: 'Sumbisori — bulteok film from the Haenyeo Museum', zh: '海女的呼吸声——海女博物馆“不特”影像', ja: 'スムビソリ — 海女博物館のプルトク映像', vi: 'Sumbisori — phim về bulteok của Bảo tàng Hải nữ',
+  },
+};
 
 // 기본 코스 (코스 탭)
 window.COURSES = [

@@ -5,7 +5,19 @@
 | village.svg | 하도리 바다·현무암 해안·테왁·원담 일러스트 | 스플래시, 로그인 배경, 카메라 대체 화면 | 이 프로젝트에서 직접 그림 | 자유롭게 사용 |
 | guide/character-sheet.webp | 숨비 가이드(해녀 캐릭터)·돌멩이 친구 캐릭터 시트 원본 | 아래 그림들의 원본 | 프로젝트 담당자 제공 | 프로젝트 담당자에게 확인 |
 | guide/*.png | 숨비 가이드 포즈 4종(welcome·explain·point·caution)·돌멩이 친구 3종(dol-*) | 앱 곳곳 | 위 시트에서 배경을 지워 잘라 냄 | 위와 같음 |
+| spots/museum.jpg | 제주해녀박물관 정면 | 명소: 제주해녀박물관 | Vanbasten 23 — [원본](https://commons.wikimedia.org/wiki/File:Haenyeo_Museum.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| spots/batdam.jpg | 세화 일대의 현무암 밭담 | 명소: 밭담길 | Sgroey — [원본](https://commons.wikimedia.org/wiki/File:Jeju_traditional_stone_walls_woljeongri_jeju_korea.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| spots/sehwa-sea.jpg | 해녀박물관 전망대에서 본 세화 바다 | 명소: 도구리통 | Sgroey — [원본](https://commons.wikimedia.org/wiki/File:Sehwa_jeju_korea.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
-명소 사진(`img/spots/`)은 아직 없습니다. 지금은 명소마다 이모지가 대신 나옵니다.
-직접 찍었거나 이용 허락을 받은 사진을 넣고, `js/data.js` 의 명소에 `image: 'img/spots/<파일>'` 을 적은 뒤 이 표에 출처를 더하세요.
-출처 표기 의무가 있는 사진은 명소의 `credit` 에 적으면 카드에 표시됩니다.
+- `spots/` 사진은 Wikimedia Commons 원본을 1280px 로 줄인 것 말고는 바꾸지 않았습니다. CC BY-SA 라 출처·라이선스를 지우면 안 되고, 고친 사진도 같은 라이선스로 공개해야 합니다.
+- 나머지 명소 10곳은 쓸 수 있는 사진을 아직 못 찾아 이모지가 나옵니다. 구글 이미지 검색에 나오는 사진은 대부분 저작권이 있으니 넣지 마세요.
+- 직접 찍었거나 이용 허락을 받은 사진(공공누리 제1유형, CC 라이선스 등)을 `img/spots/` 에 넣고, `js/data.js` 의 명소에 `image`·`credit` 을 적은 뒤 이 표에 출처를 더하세요. `credit` 은 명소 화면과 사진 크게 보기에 표시됩니다.
+
+# 영상 출처
+
+영상 파일은 앱에 넣지 않았습니다. 명소 화면에서 썸네일을 누를 때만 유튜브 퍼가기 플레이어(youtube-nocookie.com)로 재생합니다 (`js/data.js` 의 `VIDEOS`).
+
+| 영상 | 채널 | 쓰는 곳 |
+|---|---|---|
+| [제주 숨비소리길 (영어자막)](https://www.youtube.com/watch?v=SUYOwupF7XM) | 해녀박물관 (HAENYEO MUSEUM) 공식 | 제주해녀박물관 |
+| [숨비소리](https://www.youtube.com/watch?v=Y1D_MMn4UNw) (박물관 2전시실 불턱 영상) | 해녀박물관 공식 | 서동 보시코지 불턱, 모진다리 불턱 |

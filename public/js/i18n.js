@@ -190,6 +190,7 @@ window.UI = {
     'listen.pause': '일시정지', 'listen.resume': '이어 듣기',
     'spot.back': '뒤로', 'spot.zoom': '사진 크게 보기', 'spot.listen': '음성 해설 듣기', 'spot.onMap': '지도에서 보기',
     'spot.story': '이야기', 'spot.inCourses': '이 장소가 포함된 코스',
+    'spot.video': '영상으로 보기', 'spot.videoPlay': '영상 재생', 'spot.videoNote': '유튜브 영상이라 인터넷 연결이 필요해요 (데이터 사용)',
   },
 
   en: {
@@ -368,6 +369,7 @@ window.UI = {
     'listen.pause': 'Pause', 'listen.resume': 'Resume',
     'spot.back': 'Back', 'spot.zoom': 'View photo full screen', 'spot.listen': 'Play audio guide', 'spot.onMap': 'Show on map',
     'spot.story': 'The story', 'spot.inCourses': 'Courses with this stop',
+    'spot.video': 'Watch the video', 'spot.videoPlay': 'Play video', 'spot.videoNote': 'YouTube video — needs an internet connection (uses data)',
   },
 
   zh: {
@@ -546,6 +548,7 @@ window.UI = {
     'listen.pause': '暂停', 'listen.resume': '继续收听',
     'spot.back': '返回', 'spot.zoom': '查看大图', 'spot.listen': '收听语音讲解', 'spot.onMap': '在地图上查看',
     'spot.story': '讲解', 'spot.inCourses': '包含此地点的路线',
+    'spot.video': '观看视频', 'spot.videoPlay': '播放视频', 'spot.videoNote': 'YouTube 视频，需要联网（会使用流量）',
   },
 
   ja: {
@@ -724,6 +727,7 @@ window.UI = {
     'listen.pause': '一時停止', 'listen.resume': '続きを聴く',
     'spot.back': '戻る', 'spot.zoom': '写真を大きく見る', 'spot.listen': '音声ガイドを聴く', 'spot.onMap': '地図で見る',
     'spot.story': 'ストーリー', 'spot.inCourses': 'このスポットを含むコース',
+    'spot.video': '動画で見る', 'spot.videoPlay': '動画を再生', 'spot.videoNote': 'YouTube動画のためインターネット接続が必要です（データ通信あり）',
   },
 
   vi: {
@@ -902,6 +906,7 @@ window.UI = {
     'listen.pause': 'Tạm dừng', 'listen.resume': 'Nghe tiếp',
     'spot.back': 'Quay lại', 'spot.zoom': 'Xem ảnh lớn', 'spot.listen': 'Nghe thuyết minh', 'spot.onMap': 'Xem trên bản đồ',
     'spot.story': 'Câu chuyện', 'spot.inCourses': 'Lộ trình có địa điểm này',
+    'spot.video': 'Xem video', 'spot.videoPlay': 'Phát video', 'spot.videoNote': 'Video YouTube — cần kết nối internet (tốn dữ liệu)',
   },
 };
 
