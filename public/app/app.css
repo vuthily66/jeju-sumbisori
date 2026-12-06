@@ -664,15 +664,41 @@ body[data-screen='splash'] .player, body[data-screen='login'] .player { display:
 /* ── 해설사 캐릭터 (app.js 의 guideSprite: 상황별 포즈 그림) ── */
 .g-sprite { position: relative; display: block; }
 .g-sprite img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
-/* 해설 중 입: 평소엔 숨겨 두고(그림 속 입 그대로), 말할 때만 덮어서 벌렸다 닫았다 */
-.g-mouth { position: absolute; display: none; overflow: visible; }
-.talking .g-mouth { display: block; }
-.g-lips { transform-box: fill-box; transform-origin: center; }
-.talking .g-lips { animation: g-talk 1.1s linear infinite; }
-@keyframes g-talk {
-  0% { transform: scaleY(0.12); } 10% { transform: scaleY(1); } 20% { transform: scaleY(0.35); }
-  32% { transform: scaleY(0.9); } 44% { transform: scaleY(0.15); } 56% { transform: scaleY(1); }
-  66% { transform: scaleY(0.5); } 78% { transform: scaleY(0.95); } 90% { transform: scaleY(0.3); } 100% { transform: scaleY(0.12); }
+
+/* ── 사람처럼 움직이기 (app.js 의 RIG · rigSvg) ──
+   g-src: 원본 그림 (사진 저장용, 화면엔 숨김) · g-live: 숨쉬기 · g-rig: 머리·팔·몸 조각 SVG · g-headfx: 머리에 얹은 소품 */
+.g-sprite.rigged > .g-src { visibility: hidden; }
+.g-live { position: absolute; inset: 0; transform-origin: 50% 100%; animation: g-breathe 3.6s ease-in-out infinite; animation-delay: var(--bd, 0s); }
+.g-rig { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.g-rig g { transform-box: view-box; }
+.g-headfx, .g-armfx { position: absolute; inset: 0; pointer-events: none; }
+/* 머리: 평소엔 천천히 갸웃 · 말할 땐 끄덕끄덕 (SVG 머리와 머리 소품 겹이 같은 박자) */
+.r-head, .g-headfx { animation: g-head-idle 5.4s ease-in-out infinite; animation-delay: var(--bd, 0s); }
+.talking .r-head, .talking .g-headfx { animation: g-head-talk 1.25s ease-in-out infinite; }
+/* 눈 깜빡임: 눈꺼풀이 위에서 내려왔다 올라감 (가끔 두 번) */
+.r-lid { transform: scaleY(0); animation: g-blink 4.6s linear infinite; animation-delay: var(--bd, 0s); }
+/* 입: 말할 때만 열렸다 닫혔다 */
+.talking .r-mouth { animation: g-mouth 0.5s ease-in-out infinite; }
+/* 팔: 환영 포즈는 가끔 손 흔들기, 길 안내 포즈는 콕콕 가리키기 */
+.r-wave { animation: g-arm-wave 3.2s ease-in-out infinite; animation-delay: var(--bd, 0s); }
+.r-poke { animation: g-arm-poke 2.8s ease-in-out infinite; animation-delay: var(--bd, 0s); }
+@keyframes g-breathe { 0%, 100% { transform: none; } 50% { transform: scale(0.996, 1.014); } }
+@keyframes g-head-idle {
+  0%, 100% { transform: rotate(0); } 18% { transform: rotate(-2.4deg); } 34% { transform: rotate(-1.6deg); }
+  55% { transform: rotate(1.6deg); } 72% { transform: rotate(2.2deg); } 86% { transform: rotate(0.4deg); }
+}
+@keyframes g-head-talk { 0%, 100% { transform: rotate(0); } 22% { transform: rotate(-3deg); } 48% { transform: rotate(1deg); } 74% { transform: rotate(2.6deg); } }
+@keyframes g-blink { 0%, 88%, 93%, 100% { transform: scaleY(0); } 90.5% { transform: scaleY(1); } }
+@keyframes g-mouth { 0%, 100% { transform: scaleY(1); } 30% { transform: scaleY(0.35); } 55% { transform: scaleY(0.85); } 78% { transform: scaleY(0.45); } }
+@keyframes g-arm-wave {
+  0%, 38%, 100% { transform: rotate(0); } 46% { transform: rotate(-10deg); } 54% { transform: rotate(3deg); }
+  62% { transform: rotate(-9deg); } 70% { transform: rotate(2deg); } 78% { transform: rotate(-4deg); } 86% { transform: rotate(0); }
+}
+@keyframes g-arm-poke { 0%, 50%, 100% { transform: rotate(0); } 58% { transform: rotate(-5deg); } 64% { transform: rotate(1deg); } 72% { transform: rotate(-4deg); } 80% { transform: rotate(0.5deg); } }
+/* 사진 찍는 순간 · 카드 그릴 때는 멈춤 (소품 자리가 원본 그림과 맞도록) */
+.freeze .g-live, .freeze .g-headfx, .freeze .g-armfx, .freeze .g-rig g { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .g-live, .g-headfx, .g-armfx, .g-rig g { animation: none !important; }
 }
 
 /* 미니 플레이어 왼쪽: 설명 포즈의 얼굴 부분만 동그랗게 (플레이어 위로 살짝 튀어나옴) */
@@ -681,14 +707,14 @@ body[data-screen='splash'] .player, body[data-screen='login'] .player { display:
   background: radial-gradient(circle at 50% 35%, #fffaf0, #f3e6cf); box-shadow: 0 0 0 2.5px #fff, 0 4px 12px rgba(20, 8, 45, 0.3);
 }
 .pl-guide .g-sprite { position: absolute; width: 150%; left: -18%; top: -14%; }
-.pl-guide.talking .g-sprite { animation: g-nod 1.8s ease-in-out infinite; transform-origin: 40% 60%; }
+/* 말할 때 고개·입은 g-rig 가 움직여 줌 (g-nod 는 다른 화면에서 씀) */
 @keyframes g-nod { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-4deg); } 75% { transform: rotate(3deg); } }
 
 /* 홈 인사: 환영 포즈 + 말풍선 */
 .home .greet { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
 .greet-txt { min-width: 0; }
 .greet-guide { position: relative; flex: none; width: 82px; margin: -6px -6px -10px 0; }
-.greet-guide .g-sprite { animation: g-wave 2.4s ease-in-out infinite; transform-origin: 50% 100%; }
+/* 손 흔들기는 환영 포즈의 팔 조각이 함 (g-rig) */
 @keyframes g-wave { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(-4deg); } 80% { transform: rotate(3deg); } 90% { transform: rotate(-2deg); } }
 .gg-bubble {
   position: absolute; z-index: 1; right: 58px; top: 6px; padding: 5px 10px; border-radius: 12px 12px 2px 12px; white-space: nowrap;

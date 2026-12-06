@@ -278,28 +278,31 @@
   function propEl(name, x, y, w, ax = -50, ay = -50, cls = '') {
     return `<span class="gp gp-${name} ${cls}" style="left:${(x * 100).toFixed(1)}%;top:${(y * 100).toFixed(1)}%;width:${(w * 100).toFixed(1)}%;--ax:${ax}%;--ay:${ay}%">${PROP_SVG[name]}</span>`;
   }
+  // 결과: { head: 머리를 따라 움직일 소품, body: 몸·손에 붙는 소품 } (HTML 문자열)
   function propsHtml(pose, props) {
-    const A = ANCHOR[pose];
-    if (!A || !props || !props.length) return '';
+    const A = ANCHOR[pose], out = { head: [], body: [], arm: [] };
+    if (!A || !props || !props.length) return { head: '', body: '', arm: '' };
     const p = GUIDE[pose], r = p.w / p.h; // 폭 기준 길이를 높이 비율로 바꿀 때 씀
     const [fx, fy] = A.face, fw = A.fw;
-    const out = [];
+    const H = (s) => out.head.push(s), B = (s) => out.body.push(s);
+    // 초롱·부채를 드는 손이 움직이는 팔(RIG.arm)이면 팔과 함께 움직임
+    const HAND = (s) => (RIG[pose] && RIG[pose].arm ? out.arm : out.body).push(s);
     props.forEach((name) => {
-      if (name === 'umbrella') out.push(propEl('umbrella', A.top[0], A.top[1] + 0.05, fw * 2.25, -50, -96));
-      if (name === 'snowcap') out.push(propEl('snowcap', A.top[0], A.top[1] + 0.035, fw * 1.55, -50, -40));
-      if (name === 'lantern') out.push(propEl('lantern', A.hang[0], A.hang[1], fw * 0.6, -50, -2));
-      if (name === 'fan') out.push(propEl('fan', A.grip[0], A.grip[1], fw * 0.62, -50, -92));
-      if (name === 'sweat') out.push(propEl('sweat', fx + fw * 0.46, fy - fw * 0.3 * r, fw * 0.13));
-      if (name === 'sunglasses') out.push(propEl('sunglasses', fx, fy - 0.012, fw * 0.92));
-      if (name === 'scarf') out.push(propEl('scarf', A.neck[0], A.neck[1], fw * 1.08, -50, -42));
-      if (name === 'blush') [-1, 1].forEach((s) => out.push(propEl('blush', fx + s * fw * 0.3, fy + fw * 0.1 * r, fw * 0.3)));
-      if (name === 'breath') out.push(propEl('breath', fx + fw * 0.38, fy + fw * 0.16 * r, fw * 0.36, -20, -50));
+      if (name === 'umbrella') B(propEl('umbrella', A.top[0], A.top[1] + 0.05, fw * 2.25, -50, -96));
+      if (name === 'snowcap') H(propEl('snowcap', A.top[0], A.top[1] + 0.035, fw * 1.55, -50, -40));
+      if (name === 'lantern') HAND(propEl('lantern', A.hang[0], A.hang[1], fw * 0.6, -50, -2));
+      if (name === 'fan') HAND(propEl('fan', A.grip[0], A.grip[1], fw * 0.62, -50, -92));
+      if (name === 'sweat') H(propEl('sweat', fx + fw * 0.46, fy - fw * 0.3 * r, fw * 0.13));
+      if (name === 'sunglasses') H(propEl('sunglasses', fx, fy - 0.012, fw * 0.92));
+      if (name === 'scarf') B(propEl('scarf', A.neck[0], A.neck[1], fw * 1.08, -50, -42));
+      if (name === 'blush') [-1, 1].forEach((s) => H(propEl('blush', fx + s * fw * 0.3, fy + fw * 0.1 * r, fw * 0.3)));
+      if (name === 'breath') H(propEl('breath', fx + fw * 0.38, fy + fw * 0.16 * r, fw * 0.36, -20, -50));
       if (name === 'sparkle') {
-        out.push(propEl('sparkle', fx - fw * 0.78, fy - fw * 0.55 * r, fw * 0.2, -50, -50, 's1'));
-        out.push(propEl('sparkle', fx + fw * 0.82, fy - fw * 0.85 * r, fw * 0.15, -50, -50, 's2'));
+        B(propEl('sparkle', fx - fw * 0.78, fy - fw * 0.55 * r, fw * 0.2, -50, -50, 's1'));
+        B(propEl('sparkle', fx + fw * 0.82, fy - fw * 0.85 * r, fw * 0.15, -50, -50, 's2'));
       }
     });
-    return out.join('');
+    return { head: out.head.join(''), body: out.body.join(''), arm: out.arm.join('') };
   }
   const curProps = () => (window.Mood ? Mood.get().props : []);
 
@@ -409,17 +412,18 @@
       <path d="M6 40H58L54 70H10Z" fill="#d9b36a" stroke="${INKP}" stroke-width="2" stroke-linejoin="round"/>${[46, 53, 60, 67].map((y) => `<path d="M${7 + (y - 40) * 0.13} ${y}H${57 - (y - 40) * 0.13}" stroke="#a8823c" stroke-width="1.5"/>`).join('')}${[14, 22, 30, 38, 46, 54].map((x) => `<path d="M${x} 40L${x + (32 - x) * 0.08} 70" stroke="#a8823c" stroke-width="1.3"/>`).join('')}</svg>`,
   };
   // 꾸미기 아이템을 캐릭터 기준점에 얹기 (기본 모습 leaf · 새 없음 · 소품 없음은 원래 그림 그대로라 안 그림)
+  // 결과: { head: 모자·새 (머리를 따라 움직임), body: 드는 소품 }
   function closetHtml(pose, look) {
     const A = ANCHOR[pose], C = CLOSET_PLACE[pose];
-    if (!A || !C) return '';
-    const [fx] = A.face, fw = A.fw, out = [];
+    if (!A || !C) return { head: '', body: '' };
+    const [fx] = A.face, fw = A.fw, head = [], body = [];
     const el = (id, x, y, w, ax, ay) => `<span class="gp ci ci-${id}" style="left:${(x * 100).toFixed(1)}%;top:${(y * 100).toFixed(1)}%;width:${(w * 100).toFixed(1)}%;--ax:${ax}%;--ay:${ay}%">${CLOSET_SVG[id]}</span>`;
-    if (look.hat === 'canola') out.push(el('canola', A.top[0], A.top[1] + 0.075, fw * 1.45, -50, -60));
-    if (look.hat === 'camellia') out.push(el('camellia', A.top[0] - fw * 0.3, A.top[1] + 0.075, fw * 0.9, -50, -55)); // 새가 앉은 오른쪽을 피해 왼쪽에
-    if (look.hat === 'goggles') out.push(el('goggles', fx, C.brow, fw * 1.05, -50, -62));
-    if (look.bird === 'sparrow' || look.bird === 'bulbul' || look.bird === 'whiteeye') out.push(el(look.bird, C.perch[0], C.perch[1], C.pw, -50, -100));
-    if (look.prop === 'gyul' || look.prop === 'mulgudeok') out.push(el(look.prop, C.side[0], C.side[1], fw * (look.prop === 'gyul' ? 0.72 : 0.8), -50, -70));
-    return out.join('');
+    if (look.hat === 'canola') head.push(el('canola', A.top[0], A.top[1] + 0.075, fw * 1.45, -50, -60));
+    if (look.hat === 'camellia') head.push(el('camellia', A.top[0] - fw * 0.3, A.top[1] + 0.075, fw * 0.9, -50, -55)); // 새가 앉은 오른쪽을 피해 왼쪽에
+    if (look.hat === 'goggles') head.push(el('goggles', fx, C.brow, fw * 1.05, -50, -62));
+    if (look.bird === 'sparrow' || look.bird === 'bulbul' || look.bird === 'whiteeye') head.push(el(look.bird, C.perch[0], C.perch[1], C.pw, -50, -100));
+    if (look.prop === 'gyul' || look.prop === 'mulgudeok') body.push(el(look.prop, C.side[0], C.side[1], fw * (look.prop === 'gyul' ? 0.72 : 0.8), -50, -70));
+    return { head: head.join(''), body: body.join('') };
   }
   // 포즈마다: perch 새 발 자리(머리 꼭대기 물안경 위) · pw 새 폭 · brow 이마(물안경 자리) · side 소품 드는 곳
   const CLOSET_PLACE = {
@@ -429,17 +433,71 @@
     caution: { perch: [0.58, 0.07], pw: 0.3, brow: 0.15, side: [0.12, 0.78] },
   };
 
+  // ── 사람처럼 움직이게: 그림 한 장을 머리 · 팔 · 몸 조각으로 나눠 따로 움직임 (SVG 클립) ──
+  // 좌표는 모두 그림 크기에 대한 % (img/guide/*.png 를 격자로 재서 잡음)
+  //   head: 머리 조각 다각형 · neck: 머리가 도는 축(목)
+  //   arm: 따로 움직이는 팔 조각 · shoulder: 팔이 도는 축 · armMove: 'wave' 손 흔들기 | 'poke' 가리키며 콕콕
+  //   eyes: 눈 [가운데 x, y, 가로 반지름, 세로 반지름] → 눈 깜빡임 (뜬 눈 그림만)
+  //   mouth: 입 [왼쪽, 위, 오른쪽, 아래] → 말할 때 입이 열렸다 닫힘 · skin: 눈꺼풀·입 뒤 피부색
+  const RIG = {
+    welcome: { head: [[16, 0], [80, 0], [80, 36], [73, 46], [66, 55], [36, 55], [25, 50], [16, 42]], neck: [51, 55],
+      arm: [[80, 26], [100, 26], [100, 50], [88, 53], [76, 59], [68, 61], [66, 55], [73, 46], [80, 36]], shoulder: [70, 57], armMove: 'wave',
+      mouth: [50.5, 39.5, 64, 49], skin: '#fcd5c6' },
+    explain: { head: [[0, 0], [100, 0], [100, 54], [88, 56.5], [62, 58.5], [28, 58.5], [0, 52]], neck: [52, 58],
+      eyes: [[45, 40.3, 8.2, 6], [74.5, 40.2, 8.2, 6]], mouth: [52, 47, 65.5, 53], skin: '#fdd6c3' },
+    point: { head: [[0, 0], [70, 0], [70, 30], [65, 46], [58, 55], [30, 57], [0, 50]], neck: [45, 56],
+      arm: [[70, 30], [100, 24], [100, 50], [82, 53], [66, 62], [58, 55], [65, 46]], shoulder: [62, 57], armMove: 'poke',
+      mouth: [47, 37.5, 56.5, 49], skin: '#fcd6c8' },
+    caution: { head: [[0, 0], [100, 0], [100, 41], [70, 43.5], [30, 43.5], [0, 41]], neck: [50, 43],
+      eyes: [[26, 30.8, 11.5, 4.2], [61.5, 30.8, 11.5, 4.2]], skin: '#fad7c7' },
+  };
+  let rigSeq = 0;
+  function rigSvg(pose, src) {
+    const p = GUIDE[pose], R = RIG[pose];
+    if (!R) return '';
+    const X = (v) => +(v / 100 * p.w).toFixed(1), Y = (v) => +(v / 100 * p.h).toFixed(1);
+    const pts = (poly) => poly.map(([x, y]) => `${X(x)},${Y(y)}`).join(' ');
+    // 이음매가 벌어지지 않게 조각은 목·어깨 쪽으로 조금 더 길게 잘라 몸 위에 겹침
+    const grow = (poly, axis, by) => poly.map(([x, y]) => (y >= axis[1] - 6 ? [x, y + by] : [x, y]));
+    const sub = (poly) => `M${poly.map(([x, y]) => `${X(x)} ${Y(y)}`).join('L')}Z`;
+    const id = 'rg' + (++rigSeq);
+    const img = (clip) => `<image href="${src}" width="${p.w}" height="${p.h}" clip-path="url(#${id}${clip})" preserveAspectRatio="none"/>`;
+    const o = (pt) => `transform-origin:${X(pt[0])}px ${Y(pt[1])}px`;
+    const lids = (R.eyes || []).map(([cx, cy, rx, ry]) => `<g class="r-lid" style="transform-origin:${X(cx)}px ${Y(cy - ry)}px">
+        <ellipse cx="${X(cx)}" cy="${Y(cy)}" rx="${X(rx)}" ry="${Y(ry)}" fill="${R.skin}"/>
+        <path d="M${X(cx - rx * 0.85)} ${Y(cy + ry * 0.35)}Q${X(cx)} ${Y(cy + ry * 1.05)} ${X(cx + rx * 0.85)} ${Y(cy + ry * 0.35)}" fill="none" stroke="#2a1712" stroke-width="${(p.w / 90).toFixed(1)}" stroke-linecap="round"/></g>`).join('');
+    const m = R.mouth;
+    // 입 뒤 피부 판: 입이 닫힐 때 원래 입이 비치지 않게 입 상자보다 조금 크게 (모서리까지 덮도록 둥근 사각형)
+    const mouth = m ? `<rect x="${X(m[0] - 0.8)}" y="${Y(m[1] - 0.4)}" width="${X(m[2] - m[0] + 1.6)}" height="${Y(m[3] - m[1] + 1)}" rx="${X(1.5)}" fill="${R.skin}"/>
+        <g class="r-mouth" style="transform-origin:${X((m[0] + m[2]) / 2)}px ${Y(m[1])}px">${img('m')}</g>` : '';
+    return `<svg class="g-rig" viewBox="0 0 ${p.w} ${p.h}" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <clipPath id="${id}b"><path clip-rule="evenodd" d="M0 0H${p.w}V${p.h}H0Z${sub(R.head)}${R.arm ? sub(R.arm) : ''}"/></clipPath>
+        <clipPath id="${id}h"><polygon points="${pts(grow(R.head, R.neck, 3))}"/></clipPath>
+        ${R.arm ? `<clipPath id="${id}a"><polygon points="${pts(grow(R.arm, R.shoulder, 2))}"/></clipPath>` : ''}
+        ${m ? `<clipPath id="${id}m"><rect x="${X(m[0])}" y="${Y(m[1])}" width="${X(m[2] - m[0])}" height="${Y(m[3] - m[1])}"/></clipPath>` : ''}
+      </defs>
+      ${img('b')}
+      ${R.arm ? `<g class="r-arm r-${R.armMove}" style="${o(R.shoulder)}">${img('a')}</g>` : ''}
+      <g class="r-head" style="${o(R.neck)}">${img('h')}${mouth}${lids}</g>
+    </svg>`;
+  }
+
   function guideSprite(pose, { props = true } = {}) {
-    const p = GUIDE[pose];
-    const pct = (v, total) => (v / total * 100).toFixed(2) + '%';
-    const mouth = p.mouth ? `<svg class="g-mouth" viewBox="0 0 28 32" aria-hidden="true"
-        style="left:${pct(p.mouth[0], p.w)};top:${pct(p.mouth[1], p.h)};width:${pct(p.mouth[2], p.w)};height:${pct(p.mouth[3], p.h)}">
-        <ellipse cx="14" cy="16" rx="14" ry="16" fill="${p.skin}"/>
-        <g class="g-lips"><ellipse cx="14" cy="16" rx="7.5" ry="9.5" fill="#c4473f" stroke="#3b2414" stroke-width="1.8"/><ellipse cx="14" cy="21.5" rx="4.6" ry="3" fill="#f08a80"/></g>
-      </svg>` : '';
+    const p = GUIDE[pose], R = RIG[pose];
+    const src = `../img/guide/${pose}.png`;
     // 사람 해설사는 꾸미기 아이템 반영 (돌멩이 친구는 그대로)
     const look = CLOSET_PLACE[pose] ? Closet.look() : null;
-    return `<span class="g-sprite g-${pose}" style="aspect-ratio:${p.w}/${p.h}"><img src="../img/guide/${pose}.png" alt="" draggable="false" />${mouth}${look ? closetHtml(pose, look) : ''}${props ? propsHtml(pose, curProps()) : ''}</span>`;
+    const cl = look ? closetHtml(pose, look) : { head: '', body: '' };
+    const pr = props ? propsHtml(pose, curProps()) : { head: '', body: '', arm: '' };
+    // 머리에 얹은 것(모자·새·선글라스…)은 머리와 같은 축·같은 박자로 움직이는 겹에 넣음. 손에 든 것은 팔 겹에
+    const headFx = cl.head + pr.head;
+    const headLayer = headFx ? `<span class="g-headfx" style="transform-origin:${R ? `${R.neck[0]}% ${R.neck[1]}%` : '50% 60%'}">${headFx}</span>` : '';
+    const armLayer = pr.arm ? `<span class="g-armfx r-${R.armMove}" style="transform-origin:${R.shoulder[0]}% ${R.shoulder[1]}%">${pr.arm}</span>` : '';
+    // --bd: 깜빡임·고개 박자를 캐릭터마다 조금씩 다르게 (여럿이 동시에 움직이지 않게). 머리 SVG 와 머리 소품 겹이 같은 값을 씀
+    // img.g-src: 사진 저장·명예 주민증 그리기에 쓰는 원본 (화면에선 숨기고 움직이는 SVG 를 보여 줌)
+    return `<span class="g-sprite g-${pose}${R ? ' rigged' : ''}" style="aspect-ratio:${p.w}/${p.h}"><img class="g-src" src="${src}" alt="" draggable="false" />`
+      + `<span class="g-live" style="--bd:-${(Math.random() * 5).toFixed(2)}s">${rigSvg(pose, src)}${headLayer}${armLayer}${cl.body}${pr.body}</span></span>`;
   }
 
   const ICON = {
