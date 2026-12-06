@@ -1597,6 +1597,7 @@
           <button class="sd-hero${s.image ? '' : ' no-photo'}" ${s.image ? `data-action="zoom-photo" data-id="${s.id}" aria-label="${esc(t('spot.zoom'))}"` : 'tabindex="-1"'}>
             ${s.image ? `<img src="../${esc(s.image)}" alt="${esc(s.name)}" />` : `<span class="sd-emoji" aria-hidden="true">${esc(s.emoji || '📍')}</span>`}
             ${s.image ? `<span class="sd-zoom" aria-hidden="true">${ICON.expand}</span>` : ''}
+            ${s.image && s.refPhoto ? `<span class="sd-ref">${esc(t('spot.refPhoto'))}</span>` : ''}
           </button>
           <article class="sd-body">
             <span class="cat cat-${s.category}">${esc(cat ? cat.label : '')}</span>

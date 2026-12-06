@@ -100,6 +100,8 @@ window.SPOTS = [
     detail: '1510년 왜구 방어를 위해 쌓은 진성으로 둘레 약 1,008m, 높이 약 3.5m입니다. 제주도 기념물 제24호.',
     duration: 20,
     lat: 33.5235, lng: 126.894, approx: true,
+    image: 'img/spots/byeolbangjin.jpg',
+    credit: '사진: 제주특별자치도(2021) · 공공누리 제1유형 · kogl.or.kr',
   },
   {
     id: 'mudumanggae',
@@ -114,6 +116,8 @@ window.SPOTS = [
     detail: '밀물·썰물을 이용해 물고기를 가두는 전통 돌그물(원담)입니다. 겹담으로 쌓은 둥근 모양이 잘 남아 있습니다.',
     duration: 5,
     lat: 33.526, lng: 126.887, approx: true,
+    image: 'img/spots/ref-wondam.jpg', refPhoto: true,
+    credit: '참고 사진: 한림읍 귀덕리의 원담 (이곳 무두망개 아님) — 제주특별자치도(2020) · 공공누리 제1유형 · kogl.or.kr',
   },
   {
     id: 'bosikoji',
@@ -128,6 +132,8 @@ window.SPOTS = [
     detail: '규모가 큰 돌담형 불턱으로 내부를 둘로 나누던 담이 남아 있습니다. 불턱은 지금 제주에 30여 곳이 남아 있습니다.',
     duration: 5,
     lat: 33.5265, lng: 126.883, approx: true,
+    image: 'img/spots/ref-bulteok.jpg', refPhoto: true,
+    credit: '참고 사진: 해녀박물관의 불턱 재현 전시 (이곳 보시코지 불턱 아님) — 제주특별자치도(2020) · 공공누리 제1유형 · kogl.or.kr',
     videos: ['bulteok'],
   },
   {
@@ -143,6 +149,8 @@ window.SPOTS = [
     detail: '해녀들이 지금도 이용하는 불턱으로, 입구의 1.2m 돌담이 바람을 막습니다.',
     duration: 5,
     lat: 33.5268, lng: 126.88, approx: true,
+    image: 'img/spots/ref-bulteok2.jpg', refPhoto: true,
+    credit: '참고 사진: 해녀박물관의 불턱 재현 전시 (이곳 모진다리 불턱 아님) — 제주특별자치도(2020) · 공공누리 제1유형 · kogl.or.kr',
     videos: ['bulteok'],
   },
   {
@@ -158,6 +166,8 @@ window.SPOTS = [
     detail: '테우와 작은 배를 대던 소규모 포구로, 자연 수로를 살린 원형이 잘 보존되어 있습니다.',
     duration: 5,
     lat: 33.5272, lng: 126.875, approx: true,
+    image: 'img/spots/ref-pogu.jpg', refPhoto: true,
+    credit: '참고 사진: 제주의 옛 포구 (이곳 서동 성창 아님) — 제주특별자치도(2020) · 공공누리 제1유형 · kogl.or.kr',
   },
   {
     id: 'hwanhae',
@@ -172,6 +182,8 @@ window.SPOTS = [
     detail: '고려 시대에 처음 쌓고 조선 시대에 고쳐 쌓은 해안 방어용 성담입니다.',
     duration: 5,
     lat: 33.527, lng: 126.872, approx: true,
+    image: 'img/spots/ref-hwanhae.jpg', refPhoto: true,
+    credit: '참고 사진: 이웃 행원리의 환해장성 (이곳 하도리 환해장성 아님) — 제주특별자치도(2021) · 공공누리 제1유형 · kogl.or.kr',
   },
   {
     id: 'talui',
@@ -186,6 +198,8 @@ window.SPOTS = [
     detail: '1985년 무렵 설치된 현대식 해녀 탈의장으로, 불턱을 이어 회의·작업 공간으로 쓰입니다.',
     duration: 5,
     lat: 33.5268, lng: 126.869, approx: true,
+    image: 'img/spots/ref-haenyeo.jpg', refPhoto: true,
+    credit: '참고 사진: 물질하러 나가는 해녀들 (이곳 탈의장 아님) — 제주특별자치도(2020) · 공공누리 제1유형 · kogl.or.kr',
   },
   {
     id: 'halmangdang',

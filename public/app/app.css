@@ -837,6 +837,8 @@ body[data-screen='map'] .pl-sub::after, body[data-screen='walk'] .pl-sub::after 
 .sd-course span { font-size: 12px; color: var(--accent); font-weight: 700; }
 .sd-course svg { color: var(--text-3); }
 .sd-credit { font-size: 10px; color: var(--text-3); }
+/* 그 장소가 아닌 참고 사진일 때 사진 위에 표시 */
+.sd-ref { position: absolute; left: 14px; bottom: 44px; padding: 4px 10px; border-radius: 999px; background: rgba(0, 0, 0, .62); color: #fff; font-size: 11px; font-weight: 700; pointer-events: none; }
 /* 명소 영상: 썸네일 → 누르면 그 자리에서 유튜브 플레이어 */
 .sd-videos { display: grid; gap: 14px; margin-bottom: 26px; }
 .sd-video { margin: 0; }
