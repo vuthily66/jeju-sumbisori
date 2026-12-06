@@ -1,0 +1,139 @@
+/* 프리뷰 도구 전용 스타일 (앱 디자인과 무관) */
+:root {
+  --pv-bg: #eceef1;
+  --pv-panel: #ffffff;
+  --pv-text: #1d1f23;
+  --pv-muted: #6b7079;
+  --pv-line: #d9dce1;
+  --pv-active: #2f6fed;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --pv-bg: #17181b;
+    --pv-panel: #222428;
+    --pv-text: #e8e9ec;
+    --pv-muted: #9a9fa8;
+    --pv-line: #33363c;
+    --pv-active: #6c9bff;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr); /* 하단 플로우가 길어도 열이 창 폭을 넘지 않게 → 목업 가운데 정렬 유지 */
+  font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  background: var(--pv-bg);
+  color: var(--pv-text);
+  font-size: 14px;
+}
+
+/* 상단 바 */
+.pv-header {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  padding: 10px 20px; background: var(--pv-panel); border-bottom: 1px solid var(--pv-line);
+}
+.pv-device-name { color: var(--pv-muted); font-size: 13px; }
+.pv-tools { margin-left: auto; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.pv-tools label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+.pv-tools a { color: var(--pv-active); text-decoration: none; }
+.pv-tools select { font: inherit; font-size: 13px; color: var(--pv-text); background: var(--pv-panel); border: 1px solid var(--pv-line); border-radius: 6px; padding: 3px 6px; }
+
+/* 목업 영역 */
+.pv-stage { display: flex; overflow: auto; min-height: 0; padding: 16px; }
+.pv-scale { position: relative; flex: none; margin: auto; } /* margin:auto → 넘칠 때도 위쪽이 잘리지 않음 */
+
+/* 기기 프레임 — 크기·색은 devices.js 값이 CSS 변수로 들어옴 */
+.device {
+  position: absolute; top: 0; left: 0;
+  width: calc(var(--w) + var(--bezel) * 2);
+  height: calc(var(--h) + var(--bezel) * 2);
+  padding: var(--bezel);
+  border-radius: calc(var(--r) + var(--bezel));
+  background: var(--frame);
+  box-shadow:
+    inset 0 0 0 2px var(--edge),
+    inset 0 0 0 5px #111,
+    0 30px 60px rgba(0, 0, 0, 0.25);
+  transform-origin: top left;
+}
+.btn-side { position: absolute; width: 4px; background: var(--edge); border-radius: 2px; }
+.btn-side.left { left: -3px; }
+.btn-side.right { right: -3px; }
+
+.screen {
+  position: relative; width: var(--w); height: var(--h);
+  border-radius: var(--r); overflow: hidden; background: #fff;
+}
+.screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+
+/* 상태바 */
+.statusbar {
+  position: absolute; top: 0; left: 0; right: 0; height: var(--safe-top); z-index: 2;
+  display: flex; align-items: center; justify-content: space-between;
+  pointer-events: none; color: #000;
+}
+.sb-icons { display: flex; gap: 6px; align-items: center; }
+.sb-icons svg { fill: currentColor; }
+.device[data-os='ios'] .statusbar { padding: 4px 34px 0 52px; font: 600 17px -apple-system, 'SF Pro Text', system-ui, sans-serif; }
+.device[data-os='android'] .statusbar { padding: 2px 20px 0 22px; font: 500 13px Roboto, 'Segoe UI', system-ui, sans-serif; }
+.device[data-os='android'] .sb-icons { gap: 4px; }
+.device[data-os='android'] .sb-icons svg { transform: scale(0.85); }
+.sb-pct { font-size: 12px; }
+
+/* 카메라 영역 */
+.cutout { position: absolute; left: 50%; transform: translateX(-50%); z-index: 3; background: #000; pointer-events: none; }
+.cutout.island { top: 11px; width: 126px; height: 37px; border-radius: 20px; }
+.cutout.notch { top: 0; width: 160px; height: 32px; border-radius: 0 0 20px 20px; }
+.cutout.punch { top: 10px; width: 12px; height: 12px; border-radius: 50%; }
+/* 노치 기기는 시계가 노치 왼쪽에 들어가도록 여백 조정 */
+.device:has(.cutout.notch) .statusbar { padding: 0 24px 6px 38px; }
+
+/* 하단 홈 인디케이터 / 제스처 바 */
+.home-indicator {
+  position: absolute; left: 50%; transform: translateX(-50%); z-index: 3;
+  background: #000; pointer-events: none;
+}
+.device[data-os='ios'] .home-indicator { bottom: 8px; width: 140px; height: 5px; border-radius: 3px; }
+.device[data-os='android'] .home-indicator { bottom: 7px; width: 110px; height: 4px; border-radius: 2px; opacity: 0.8; }
+
+/* 하단 플로우 */
+.pv-flow { background: var(--pv-panel); border-top: 1px solid var(--pv-line); padding: 12px 20px 16px; }
+.pv-flow-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.pv-flow-label {
+  display: inline-block; margin-right: 8px; padding: 2px 8px; border-radius: 4px;
+  background: var(--pv-bg); color: var(--pv-muted); font-size: 12px; font-weight: 600;
+}
+.pv-muted { color: var(--pv-muted); margin-left: 8px; }
+.pv-flow-nav { display: flex; gap: 6px; }
+.pv-flow-nav button, .pv-node {
+  font: inherit; color: var(--pv-text); background: var(--pv-panel);
+  border: 1px solid var(--pv-line); border-radius: 8px; padding: 6px 12px; cursor: pointer;
+}
+.pv-flow-nav button:disabled { opacity: 0.4; cursor: default; }
+
+.pv-flow-track { display: flex; align-items: center; list-style: none; margin: 0; padding: 0 0 4px; overflow-x: auto; }
+.pv-node-wrap { display: flex; align-items: center; flex: none; }
+.pv-node { display: flex; align-items: center; gap: 8px; padding: 10px 14px; min-width: 120px; }
+.pv-node-no {
+  display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--pv-bg); font-size: 12px; font-weight: 700;
+}
+.pv-node.active { border-color: var(--pv-active); box-shadow: 0 0 0 2px var(--pv-active) inset; font-weight: 700; }
+.pv-node.active .pv-node-no { background: var(--pv-active); color: #fff; }
+.pv-edge { display: flex; flex-direction: column; align-items: center; padding: 0 10px; color: var(--pv-muted); }
+.pv-edge-label { font-size: 11px; white-space: nowrap; }
+.pv-edge-arrow { font-size: 18px; line-height: 1; }
+
+/* 기기 전환 */
+.pv-device-row { display: flex; align-items: center; gap: 4px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--pv-line); flex-wrap: wrap; }
+.pv-segment { display: inline-flex; border: 1px solid var(--pv-line); border-radius: 8px; overflow: hidden; flex-wrap: wrap; }
+.pv-segment button {
+  font: inherit; color: var(--pv-text); background: var(--pv-panel); border: 0; border-right: 1px solid var(--pv-line);
+  padding: 7px 14px; cursor: pointer; display: flex; gap: 6px; align-items: baseline;
+}
+.pv-segment button:last-child { border-right: 0; }
+.pv-segment button[aria-checked='true'] { background: var(--pv-active); color: #fff; font-weight: 600; }
+.pv-seg-sub { font-size: 11px; opacity: 0.7; }

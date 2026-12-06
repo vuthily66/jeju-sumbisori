@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>숨비소리길 안내 콘솔</title>
+  <link rel="stylesheet" href="preview/preview.css" />
+</head>
+<body>
+  <header class="pv-header">
+    <strong>제주 숨비소리길 안내 · 콘솔</strong>
+    <span class="pv-device-name" id="pv-device-name"></span>
+    <div class="pv-tools">
+      <label><input type="checkbox" id="pv-auto" checked /> 스플래시 자동 전환</label>
+      <label><input type="checkbox" id="pv-fit" checked /> 화면에 맞춤</label>
+      <label>날씨·시간
+        <select id="pv-mood" title="해설사 캐릭터의 날씨·시간대 모습 미리보기">
+          <option value="auto">실시간 (지금 하도리)</option>
+          <option value="clear-day">😎 맑은 낮</option>
+          <option value="cloudy">☁️ 흐린 낮</option>
+          <option value="rain">☔ 비</option>
+          <option value="snow">❄️ 눈</option>
+          <option value="hot">🌞 더운 날</option>
+          <option value="cold">🧣 추운 날</option>
+          <option value="sunset">🌇 노을</option>
+          <option value="night">🏮 밤</option>
+          <option value="rain-night">☔🏮 비 오는 밤</option>
+        </select>
+      </label>
+      <a href="app/index.html" target="_blank" rel="noopener">앱만 새 창으로 ↗</a>
+    </div>
+  </header>
+
+  <main class="pv-stage" id="pv-stage">
+    <div class="pv-scale" id="pv-scale">
+      <div class="device" id="device">
+        <div class="side-buttons" id="side-buttons"></div>
+        <div class="screen" id="screen">
+          <div class="statusbar" id="statusbar" aria-hidden="true">
+            <span class="sb-time">9:41</span>
+            <span class="sb-icons" id="sb-icons"></span>
+          </div>
+          <div class="cutout" id="cutout" aria-hidden="true"></div>
+          <iframe id="app-frame" title="앱 화면" allow="camera; fullscreen; web-share"></iframe>
+          <div class="home-indicator" id="home-indicator" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section class="pv-flow" aria-label="콘솔 하단 패널">
+    <div class="pv-flow-head">
+      <div>
+        <span class="pv-flow-label">플로우</span>
+        <strong id="pv-current-title">-</strong>
+        <span id="pv-current-desc" class="pv-muted"></span>
+      </div>
+      <div class="pv-flow-nav">
+        <button id="pv-prev" title="이전 화면 (←)">◀ 이전</button>
+        <button id="pv-restart" title="처음부터">⟲ 처음부터</button>
+        <button id="pv-next" title="다음 화면 (→)">다음 ▶</button>
+      </div>
+    </div>
+    <ol class="pv-flow-track" id="pv-flow-track"></ol>
+    <div class="pv-device-row">
+      <span class="pv-flow-label">기기</span>
+      <div class="pv-segment" id="pv-devices" role="radiogroup" aria-label="프리뷰 기기"></div>
+    </div>
+  </section>
+
+  <script src="preview/devices.js"></script>
+  <script src="preview/flow.js"></script>
+  <script src="preview/preview.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+
+# Claude Code 개인 설정
+.claude/settings.local.json
+
+# 의존성 / 빌드 (추후 대비)
+node_modules/
+dist/
+.env
+.env.*

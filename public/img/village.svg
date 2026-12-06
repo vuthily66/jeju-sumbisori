@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 860" preserveAspectRatio="xMidYMid slice">
+  <!-- 숨비소리길 배경 일러스트: 하도리 바다 · 현무암 해안 · 테왁 · 원담 · 지미봉 (사진을 구하기 전까지 쓰는 그림) -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fc4e8"/><stop offset=".55" stop-color="#bfe4f3"/><stop offset="1" stop-color="#f4e7d0"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f8fb8"/><stop offset=".6" stop-color="#1f6f98"/><stop offset="1" stop-color="#17577a"/>
+    </linearGradient>
+    <linearGradient id="shore" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3a42"/><stop offset="1" stop-color="#1f1f26"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="860" fill="url(#sky)"/>
+  <circle cx="300" cy="170" r="46" fill="#fff6d8" opacity=".9"/>
+  <!-- 지미봉(오름) -->
+  <path d="M-10 360 C 60 300, 120 270, 170 280 C 215 290, 250 330, 300 352 L 420 360 L 420 380 L -10 380 Z" fill="#5d8a5a"/>
+  <path d="M-10 368 C 90 340, 210 344, 420 362 L 420 384 L -10 384 Z" fill="#4a7650"/>
+  <!-- 바다 -->
+  <rect y="372" width="400" height="300" fill="url(#sea)"/>
+  <g stroke="#cfeaf6" stroke-width="2" fill="none" stroke-linecap="round" opacity=".55">
+    <path d="M20 410 q 15 -6 30 0 t 30 0"/><path d="M200 430 q 15 -6 30 0 t 30 0"/>
+    <path d="M90 470 q 15 -6 30 0 t 30 0"/><path d="M280 500 q 15 -6 30 0 t 30 0"/>
+    <path d="M30 540 q 15 -6 30 0 t 30 0"/><path d="M170 570 q 15 -6 30 0 t 30 0"/>
+  </g>
+  <!-- 토끼섬 -->
+  <path d="M300 392 c 14 -12 40 -12 56 0 z" fill="#3f6b4a"/>
+  <!-- 테왁(주황 부표) 과 숨비소리 -->
+  <g>
+    <circle cx="130" cy="505" r="13" fill="#ff7a2f"/><path d="M117 505 h26" stroke="#fff" stroke-width="2" opacity=".7"/>
+    <circle cx="232" cy="468" r="10" fill="#ff7a2f"/><path d="M222 468 h20" stroke="#fff" stroke-width="2" opacity=".7"/>
+    <path d="M142 488 q 14 -14 30 -10 M146 478 q 18 -20 40 -16" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".85"/>
+  </g>
+  <!-- 원담 (돌그물) -->
+  <path d="M40 640 C 100 590, 230 585, 330 630" stroke="#2b2b33" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="14 5"/>
+  <!-- 현무암 해안 -->
+  <path d="M-10 660 C 60 640, 140 668, 220 650 C 290 635, 350 660, 420 648 L 420 870 L -10 870 Z" fill="url(#shore)"/>
+  <g fill="#4a4a54">
+    <ellipse cx="60" cy="700" rx="26" ry="12"/><ellipse cx="150" cy="720" rx="34" ry="14"/><ellipse cx="260" cy="705" rx="28" ry="12"/>
+    <ellipse cx="340" cy="730" rx="30" ry="13"/><ellipse cx="100" cy="780" rx="36" ry="15"/><ellipse cx="230" cy="790" rx="40" ry="16"/>
+  </g>
+  <g fill="#5a5a66" opacity=".7">
+    <circle cx="52" cy="696" r="2"/><circle cx="66" cy="702" r="2"/><circle cx="142" cy="716" r="2.4"/><circle cx="160" cy="724" r="2"/>
+    <circle cx="252" cy="701" r="2"/><circle cx="268" cy="708" r="2.2"/><circle cx="96" cy="776" r="2.4"/><circle cx="238" cy="786" r="2.4"/>
+  </g>
+</svg>

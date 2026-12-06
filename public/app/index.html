@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>제주 숨비소리길 안내</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap" />
+  <!-- 위성 지도: Leaflet + Esri World Imagery 타일 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <div id="app"></div>
+  <!-- 음성 해설 미니 플레이어: 화면을 옮겨도 계속 재생되도록 #app 바깥에 둠 -->
+  <div id="player" class="player" role="region" aria-label="음성 해설 플레이어" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/illustmap.js"></script>
+  <script src="../js/mood.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
