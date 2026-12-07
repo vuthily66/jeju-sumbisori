@@ -17,7 +17,7 @@ window.UI = {
   ko: {
     'lang.aria': '언어 선택', 'lang.title': '언어 선택', 'lang.note': '화면, 명소 설명, 음성 해설이 모두 이 언어로 바뀌어요',
     'lang.draft': '', 'lang.noVoice': '이 기기에 음성 없음 · 글로만 안내',
-    'splash.alt': '테왁이 떠 있는 하도리 바다와 현무암 해안', 'splash.sub': '걸으며 듣는 마을 이야기',
+    'splash.alt': '테왁이 떠 있는 하도리 바다와 현무암 해안', 'splash.sub': '걸으며 듣는 마을 이야기', 'splash.hello': '반갑수다!',
     'season.1': '봄', 'season.2': '여름', 'season.3': '가을', 'season.4': '겨울',
     'login.title': '천천히 걷는', 'login.lead': '로그인하면 코스 진행 상황과<br />즐겨찾기를 저장할 수 있어요',
     'login.kakao': '카카오로 시작하기', 'login.apple': 'Apple로 시작하기', 'login.google': 'Google로 시작하기',
@@ -196,7 +196,7 @@ window.UI = {
   en: {
     'lang.aria': 'Choose language', 'lang.title': 'Language', 'lang.note': 'Screens, place guides and audio narration all switch to this language',
     'lang.draft': 'Translations other than Korean are drafts under review.', 'lang.noVoice': 'No voice on this device · text only',
-    'splash.alt': 'Hado sea with floating tewak buoys and a basalt shore', 'splash.sub': 'Village stories you can walk and listen to',
+    'splash.alt': 'Hado sea with floating tewak buoys and a basalt shore', 'splash.sub': 'Village stories you can walk and listen to', 'splash.hello': 'Hello!',
     'season.1': 'Spring', 'season.2': 'Summer', 'season.3': 'Autumn', 'season.4': 'Winter',
     'login.title': 'Take it slow in', 'login.lead': 'Sign in to save your course progress<br />and favorite places',
     'login.kakao': 'Continue with Kakao', 'login.apple': 'Continue with Apple', 'login.google': 'Continue with Google',
@@ -375,7 +375,7 @@ window.UI = {
   zh: {
     'lang.aria': '选择语言', 'lang.title': '选择语言', 'lang.note': '界面、景点介绍和语音讲解都会切换为该语言',
     'lang.draft': '韩语以外的翻译为待审校的初稿。', 'lang.noVoice': '本设备无此语音 · 仅显示文字',
-    'splash.alt': '漂着浮球的下道里海边与玄武岩海岸', 'splash.sub': '边走边听的村庄故事',
+    'splash.alt': '漂着浮球的下道里海边与玄武岩海岸', 'splash.sub': '边走边听的村庄故事', 'splash.hello': '你好！',
     'season.1': '春', 'season.2': '夏', 'season.3': '秋', 'season.4': '冬',
     'login.title': '慢慢走进', 'login.lead': '登录后可保存路线进度<br />和收藏的地点',
     'login.kakao': '使用 Kakao 登录', 'login.apple': '使用 Apple 登录', 'login.google': '使用 Google 登录',
@@ -554,7 +554,7 @@ window.UI = {
   ja: {
     'lang.aria': '言語を選択', 'lang.title': '言語を選択', 'lang.note': '画面・スポット紹介・音声ガイドがすべてこの言語に切り替わります',
     'lang.draft': '韓国語以外の翻訳は校正前の下書きです。', 'lang.noVoice': 'この端末に音声なし · 文字のみ',
-    'splash.alt': 'テワクが浮かぶ下道里の海と玄武岩の海岸', 'splash.sub': '歩きながら聴く村の物語',
+    'splash.alt': 'テワクが浮かぶ下道里の海と玄武岩の海岸', 'splash.sub': '歩きながら聴く村の物語', 'splash.hello': 'こんにちは！',
     'season.1': '春', 'season.2': '夏', 'season.3': '秋', 'season.4': '冬',
     'login.title': 'ゆっくり歩く', 'login.lead': 'ログインするとコースの進み具合と<br />お気に入りを保存できます',
     'login.kakao': 'Kakaoで始める', 'login.apple': 'Appleで始める', 'login.google': 'Googleで始める',
@@ -733,7 +733,7 @@ window.UI = {
   vi: {
     'lang.aria': 'Chọn ngôn ngữ', 'lang.title': 'Ngôn ngữ', 'lang.note': 'Màn hình, giới thiệu địa điểm và thuyết minh âm thanh đều chuyển sang ngôn ngữ này',
     'lang.draft': 'Các bản dịch ngoài tiếng Hàn là bản nháp đang chờ hiệu đính.', 'lang.noVoice': 'Thiết bị không có giọng đọc · chỉ hiển thị chữ',
-    'splash.alt': 'Biển Hado với phao tewak và bờ đá bazan', 'splash.sub': 'Câu chuyện làng quê vừa đi vừa nghe',
+    'splash.alt': 'Biển Hado với phao tewak và bờ đá bazan', 'splash.sub': 'Câu chuyện làng quê vừa đi vừa nghe', 'splash.hello': 'Xin chào!',
     'season.1': 'Xuân', 'season.2': 'Hạ', 'season.3': 'Thu', 'season.4': 'Đông',
     'login.title': 'Thong thả dạo bước', 'login.lead': 'Đăng nhập để lưu tiến độ lộ trình<br />và địa điểm yêu thích',
     'login.kakao': 'Tiếp tục với Kakao', 'login.apple': 'Tiếp tục với Apple', 'login.google': 'Tiếp tục với Google',

@@ -159,6 +159,23 @@ h1, h2, h3, p { margin: 0; }
 }
 @keyframes push-in { from { transform: scale(1.08); } to { transform: scale(1); } }
 .splash .wall { display: none; } /* 그림 아래에 돌담이 이미 있음 */
+/* 숨비 가이드: 0.3s 바다에서 쏙 올라와 → 손을 크게 흔들며 인사 ("반갑수다!") */
+.splash .splash-guide {
+  position: absolute; z-index: 2; left: 3%; bottom: calc(var(--safe-bottom) + 4px); width: 124px; pointer-events: none;
+  animation: sg-rise 0.7s 0.3s cubic-bezier(.34,1.56,.64,1) both;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.35));
+}
+.splash .splash-guide .r-wave { animation: sg-wave 0.9s 0.9s ease-in-out infinite; }
+.splash .splash-guide .g-live { animation: sg-bob 1.8s 1s ease-in-out infinite; }
+.splash .sg-bubble {
+  position: absolute; left: 34%; top: -30px; z-index: 1; white-space: nowrap; padding: 5px 11px; border-radius: 14px 14px 14px 4px;
+  background: #fff; color: #8b4dff; font-size: 13px; font-weight: 800; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transform-origin: 0 100%; animation: sg-pop 0.45s 0.95s cubic-bezier(.34,1.56,.64,1) both;
+}
+@keyframes sg-rise { from { transform: translateY(70%) scale(0.85); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes sg-wave { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(-16deg); } }
+@keyframes sg-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes sg-pop { from { transform: scale(0); opacity: 0; } to { transform: none; opacity: 1; } }
 .splash .season-tint { position: absolute; inset: 0; mix-blend-mode: soft-light; animation: season-tint 3s linear both; }
 .splash .particles { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
 .splash .particles i {

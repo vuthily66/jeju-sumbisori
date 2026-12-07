@@ -544,6 +544,7 @@
           <div class="shade"></div>
           <div class="particles" aria-hidden="true">${particles()}</div>
           <div class="wall" aria-hidden="true">${stoneWall()}${stoneWall()}</div>
+          <div class="splash-guide" aria-hidden="true"><span class="sg-bubble">${esc(t('splash.hello'))}</span>${guideSprite('welcome', { props: false })}</div>
           <div class="brand">
             <svg class="spark draw" viewBox="0 0 100 100" aria-hidden="true">
               <defs><linearGradient id="splash-sg" x1="0" y1="0" x2="1" y2="1">
