@@ -539,7 +539,7 @@
     splash: {
       render: () => `
         <div class="screen splash">
-          <img class="photo" src="../img/village.svg" alt="${esc(t('splash.alt'))}" />
+          <img class="photo" src="../img/splash-bg.jpg" alt="${esc(t('splash.alt'))}" />
           <div class="season-tint" aria-hidden="true"></div>
           <div class="shade"></div>
           <div class="particles" aria-hidden="true">${particles()}</div>

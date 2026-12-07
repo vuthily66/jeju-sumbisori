@@ -13,7 +13,7 @@ function Read-Text($rel) { [IO.File]::ReadAllText((Join-Path $pub $rel), $utf8) 
 # 1) 앱이 쓰는 이미지를 data URI 로
 $mime = @{ '.png' = 'image/png'; '.jpg' = 'image/jpeg'; '.jpeg' = 'image/jpeg'; '.webp' = 'image/webp'; '.svg' = 'image/svg+xml' }
 $assets = [ordered]@{}
-$files = @(Get-ChildItem (Join-Path $pub 'img\guide') -Filter *.png) + @(Get-ChildItem (Join-Path $pub 'img\spots') -File) + @(Get-Item (Join-Path $pub 'img\village.svg')) + @(Get-Item (Join-Path $pub 'img\login-bg.jpg'))
+$files = @(Get-ChildItem (Join-Path $pub 'img\guide') -Filter *.png) + @(Get-ChildItem (Join-Path $pub 'img\spots') -File) + @(Get-Item (Join-Path $pub 'img\village.svg')) + @(Get-Item (Join-Path $pub 'img\login-bg.jpg')) + @(Get-Item (Join-Path $pub 'img\splash-bg.jpg'))
 foreach ($f in $files) {
   $rel = $f.FullName.Substring($pub.Length + 1).Replace('\', '/')
   $type = $mime[$f.Extension.ToLower()]
@@ -30,6 +30,7 @@ $app = $app.Replace('const src = `../img/guide/${pose}.png`;', 'const src = __A(
 $app = $app.Replace('src="../img/guide/${p}.png"', 'src="${__A(`img/guide/${p}.png`)}"')
 $app = $app.Replace('src="../img/village.svg"', 'src="${__A(''img/village.svg'')}"')
 $app = $app.Replace('src="../img/login-bg.jpg"', 'src="${__A(''img/login-bg.jpg'')}"')
+$app = $app.Replace('src="../img/splash-bg.jpg"', 'src="${__A(''img/splash-bg.jpg'')}"')
 $app = [regex]::Replace($app, '\.\./\$\{esc\(([\w.]+)\)\}', '${__A($1)}')
 $left = [regex]::Matches($app, '\.\./(img|\$\{)').Count
 if ($left -gt 0) { throw "app.js 에 바꾸지 못한 ../ 경로가 $left 개 남음" }

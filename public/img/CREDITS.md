@@ -2,7 +2,7 @@
 
 | 파일 | 내용 | 쓰는 곳 | 만든 이 | 라이선스 |
 |---|---|---|---|---|
-| village.svg | 하도리 바다·현무암 해안·테왁·원담 일러스트 | 스플래시, 카메라 대체 화면 | 이 프로젝트에서 직접 그림 | 자유롭게 사용 |
+| village.svg | 하도리 바다·현무암 해안·테왁·원담 일러스트 | 카메라 대체 화면 | 이 프로젝트에서 직접 그림 | 자유롭게 사용 |
 | guide/character-sheet.webp | 숨비 가이드(해녀 캐릭터)·돌멩이 친구 캐릭터 시트 원본 | 아래 그림들의 원본 | 프로젝트 담당자 제공 | 프로젝트 담당자에게 확인 |
 | guide/*.png | 숨비 가이드 포즈 4종(welcome·explain·point·caution)·돌멩이 친구 3종(dol-*) | 앱 곳곳 | 위 시트에서 배경을 지워 잘라 냄 | 위와 같음 |
 | spots/museum.jpg | 제주해녀박물관 정면 | 명소: 제주해녀박물관 | Vanbasten 23 — [원본](https://commons.wikimedia.org/wiki/File:Haenyeo_Museum.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
@@ -44,3 +44,4 @@
 - `stonewall.svg`: 현무암 돌담 그림. `tools/make-stonewall.ps1` 로 직접 그림 (출처 표기 필요 없음)
 - `hero-haenyeo.jpg`: 돌담 위 해녀 그림. 앱 주인이 준 그림에서 해녀 부분만 잘라 씀
 - `login-bg.jpg`: 로그인 화면 배경 (달밤의 하도리 바다·밭담길·해녀 그림). 앱 주인이 준 그림
+- `splash-bg.jpg`: 스플래시 배경 (오름·바다·테왁·해녀·돌담 그림). 앱 주인이 준 그림
