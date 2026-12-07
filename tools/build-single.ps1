@@ -36,6 +36,11 @@ if ($left -gt 0) { throw "app.js 에 바꾸지 못한 ../ 경로가 $left 개 �
 # 3) index.html 에 CSS·JS 를 넣음
 $html = Read-Text 'app\index.html'
 $css = Read-Text 'app\app.css'
+$wall = Join-Path $pub 'img\stonewall.svg'
+if (Test-Path $wall) {
+  $css = $css.Replace("url('../img/stonewall.svg')", "url('data:image/svg+xml;base64," + [Convert]::ToBase64String([IO.File]::ReadAllBytes($wall)) + "')")
+}
+if ($css -match "url\('\.\./") { throw 'app.css 에 묶지 못한 ../ 경로가 남음' }
 function Script-Tag($code) { "<script>`n" + ($code -replace '</script', '<\/script') + "`n</script>" }
 $html = $html.Replace('<link rel="stylesheet" href="app.css" />', "<style>`n$css`n</style>")
 $html = $html.Replace('<script src="../js/data.js"></script>', (Script-Tag $assetScript) + "`n  " + (Script-Tag (Read-Text 'js\data.js')))
