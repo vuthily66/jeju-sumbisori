@@ -4,6 +4,15 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>제주 숨비소리길 안내</title>
+  <!-- 모바일 앱(PWA): 폰 홈 화면에 설치 -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#8b4dff" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="숨비소리길" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap" />
@@ -22,5 +31,11 @@
   <script src="../js/illustmap.js"></script>
   <script src="../js/mood.js"></script>
   <script src="app.js"></script>
+  <script>
+    // 오프라인용 서비스 워커 (http(s) 로 열었을 때만. HTML 한 파일 버전·file:// 에서는 건너뜀)
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+  </script>
 </body>
 </html>

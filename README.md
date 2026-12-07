@@ -20,6 +20,20 @@ powershell -ExecutionPolicy Bypass -File tools\build-single.ps1
 
 앱 전체(CSS·JS·사진)를 `dist\jeju-sumbisori.html` 한 파일(약 5MB)로 묶습니다. 서버 없이 더블클릭으로 열 수 있고, 메일·USB로 보내기 좋습니다. 위성 지도·글꼴·날씨·유튜브 영상은 인터넷이 있어야 보입니다. 앱을 고친 뒤에는 다시 실행하세요.
 
+### 모바일 앱으로 설치하기 (PWA)
+
+앱은 폰 홈 화면에 설치하는 웹앱(PWA)입니다. 아이콘이 생기고, 주소창 없이 전체 화면으로 열리며, 한 번 연 뒤에는 바닷가에서 신호가 약해도 화면·사진이 열립니다 (위성 지도는 본 곳만, 날씨·영상은 인터넷 필요).
+
+1. GitHub 에 올리고 저장소 **Settings → Pages → Source** 를 **GitHub Actions** 로 바꿉니다. `main` 에 올릴 때마다 `.github/workflows/pages.yml` 이 `public/` 을 배포합니다.
+2. 폰에서 `https://<아이디>.github.io/<저장소>/app/` 을 엽니다.
+   - 안드로이드(크롬·삼성 인터넷): 메뉴 → **앱 설치** 또는 **홈 화면에 추가**
+   - 아이폰(사파리): 공유 버튼 → **홈 화면에 추가**
+3. 앱 파일을 고친 뒤에는 `app/sw.js` 의 `VERSION` 을 올려야(예: `v2`) 폰에 설치된 앱이 새 파일을 받습니다.
+
+- 관련 파일: `app/manifest.json`(앱 이름·색·아이콘), `app/sw.js`(오프라인 저장), `app/icons/`(`tools/make-icons.ps1` 로 만듦)
+- 플레이스토어에 올리려면: 배포된 주소를 https://www.pwabuilder.com 에 넣으면 안드로이드 앱 묶음(AAB)을 만들어 줍니다 (구글 개발자 계정 필요).
+- 카메라·GPS(스탬프 투어)는 https 주소에서만 됩니다. GitHub Pages 는 https 라 괜찮습니다.
+
 ## 숨비소리길이란
 
 - 2018년 12월에 문을 연 해녀문화 탐방로. 제주해녀박물관에서 출발해 박물관으로 돌아오는 순환 코스 (약 5.6km, 옛 자료에는 4.4km)
