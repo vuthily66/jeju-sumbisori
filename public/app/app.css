@@ -310,7 +310,17 @@ h1, h2, h3, p { margin: 0; }
   color: #fff; box-shadow: var(--shadow-2); min-height: 190px;
   display: flex; flex-direction: column; justify-content: flex-end; gap: 8px;
 }
-.home .hero .tag { position: absolute; top: 18px; left: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,0.22); backdrop-filter: blur(6px); }
+/* 오른쪽: 돌담 위 해녀 그림 (img/hero-haenyeo.jpg). 왼쪽 끝은 돌담 배경으로 스며들게 흐리게 */
+.home .hero::after {
+  content: ''; position: absolute; top: 0; right: 0; bottom: 0; aspect-ratio: 780 / 544; max-width: 62%;
+  background: url('../img/hero-haenyeo.jpg') right center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 28%); mask-image: linear-gradient(90deg, transparent 0, #000 28%);
+  pointer-events: none;
+}
+.home .hero > * { position: relative; z-index: 1; }
+.home .hero h2, .home .hero p { text-shadow: 0 1px 8px rgba(0,0,0,0.6); }
+.home .hero .deco { display: none; }
+.home .hero .tag { z-index: 2; position: absolute; top: 18px; left: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,0.22); backdrop-filter: blur(6px); }
 .home .hero .deco { position: absolute; right: -24px; top: -20px; width: 150px; height: 150px; opacity: 0.35; }
 .home .hero .deco.d2 { right: 70px; top: 30px; width: 36px; height: 36px; opacity: 0.5; }
 .home .hero h2 { font-size: 21px; font-weight: 800; line-height: 1.3; }

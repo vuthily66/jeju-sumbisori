@@ -38,3 +38,8 @@
 |---|---|---|
 | [제주 숨비소리길 (영어자막)](https://www.youtube.com/watch?v=SUYOwupF7XM) | 해녀박물관 (HAENYEO MUSEUM) 공식 | 제주해녀박물관 |
 | [숨비소리](https://www.youtube.com/watch?v=Y1D_MMn4UNw) (박물관 2전시실 불턱 영상) | 해녀박물관 공식 | 서동 보시코지 불턱, 모진다리 불턱 |
+
+## 홈 첫 카드 그림
+
+- `stonewall.svg`: 현무암 돌담 그림. `tools/make-stonewall.ps1` 로 직접 그림 (출처 표기 필요 없음)
+- `hero-haenyeo.jpg`: 돌담 위 해녀 그림. 앱 주인이 준 그림에서 해녀 부분만 잘라 씀
