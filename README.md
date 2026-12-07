@@ -12,6 +12,14 @@ powershell -ExecutionPolicy Bypass -File serve.ps1
 
 브라우저에서 http://localhost:8080 을 엽니다. 포트를 바꾸려면 `-Port 3000` 처럼 붙입니다.
 
+### HTML 파일 하나로 만들기
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\build-single.ps1
+```
+
+앱 전체(CSS·JS·사진)를 `dist\jeju-sumbisori.html` 한 파일(약 5MB)로 묶습니다. 서버 없이 더블클릭으로 열 수 있고, 메일·USB로 보내기 좋습니다. 위성 지도·글꼴·날씨·유튜브 영상은 인터넷이 있어야 보입니다. 앱을 고친 뒤에는 다시 실행하세요.
+
 ## 숨비소리길이란
 
 - 2018년 12월에 문을 연 해녀문화 탐방로. 제주해녀박물관에서 출발해 박물관으로 돌아오는 순환 코스 (약 5.6km, 옛 자료에는 4.4km)
