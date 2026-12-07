@@ -24,8 +24,8 @@ powershell -ExecutionPolicy Bypass -File tools\build-single.ps1
 
 앱은 폰 홈 화면에 설치하는 웹앱(PWA)입니다. 아이콘이 생기고, 주소창 없이 전체 화면으로 열리며, 한 번 연 뒤에는 바닷가에서 신호가 약해도 화면·사진이 열립니다 (위성 지도는 본 곳만, 날씨·영상은 인터넷 필요).
 
-1. GitHub 에 올리고 저장소 **Settings → Pages → Source** 를 **GitHub Actions** 로 바꿉니다. `main` 에 올릴 때마다 `.github/workflows/pages.yml` 이 `public/` 을 배포합니다.
-2. 폰에서 `https://<아이디>.github.io/<저장소>/app/` 을 엽니다.
+1. GitHub 저장소 **Settings → Pages → Source** 를 **Deploy from a branch** (`main`, `/ (root)`) 로 둡니다. `main` 에 올릴 때마다 1~2분 뒤 자동으로 바뀝니다.
+2. 폰에서 https://vuthily66.github.io/jeju-sumbisori/ 를 엽니다 (맨 위 `index.html` 이 `public/app/` 으로 보내 줌). 기기 미리보기 콘솔은 `…/jeju-sumbisori/public/`.
    - 안드로이드(크롬·삼성 인터넷): 메뉴 → **앱 설치** 또는 **홈 화면에 추가**
    - 아이폰(사파리): 공유 버튼 → **홈 화면에 추가**
 3. 앱 파일을 고친 뒤에는 `app/sw.js` 의 `VERSION` 을 올려야(예: `v2`) 폰에 설치된 앱이 새 파일을 받습니다.
