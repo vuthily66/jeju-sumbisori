@@ -1,6 +1,6 @@
 // 숨비소리길 앱 서비스 워커: 한 번 열면 앱 화면·사진을 폰에 저장해 두어 바닷가에서 신호가 약해도 열림.
 // 앱 파일을 고치면 VERSION 을 올리세요 (예: v2). 그래야 폰에 있는 옛 파일이 새 파일로 바뀝니다.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const APP_CACHE = 'sumbi-app-' + VERSION;
 const RUNTIME_CACHE = 'sumbi-runtime';
 
@@ -8,7 +8,7 @@ const APP_FILES = [
   './', './index.html', './app.css', './app.js', './manifest.json',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png',
   '../js/data.js', '../js/i18n.js', '../js/illustmap.js', '../js/mood.js',
-  '../img/village.svg', '../img/stonewall.svg', '../img/hero-haenyeo.jpg',
+  '../img/village.svg', '../img/stonewall.svg', '../img/hero-haenyeo.jpg', '../img/login-bg.jpg',
   '../img/guide/welcome.png', '../img/guide/explain.png', '../img/guide/point.png', '../img/guide/caution.png',
   '../img/guide/dol-hug.png', '../img/guide/dol-shh.png', '../img/guide/dol-wave.png',
   '../img/spots/batdam.jpg', '../img/spots/byeolbangjin.jpg', '../img/spots/museum.jpg', '../img/spots/sehwa-sea.jpg',

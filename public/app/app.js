@@ -566,7 +566,7 @@
     login: {
       render: () => `
         <div class="screen login">
-          <img class="bg" src="../img/village.svg" alt="" />
+          <img class="bg" src="../img/login-bg.jpg" alt="" />
           <div class="shade"></div>
           <div class="top">
             ${langBtn(true)}
