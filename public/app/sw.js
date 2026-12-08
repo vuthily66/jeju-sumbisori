@@ -1,6 +1,6 @@
 // 숨비소리길 앱 서비스 워커: 한 번 열면 앱 화면·사진을 폰에 저장해 두어 바닷가에서 신호가 약해도 열림.
 // 앱 파일을 고치면 VERSION 을 올리세요 (예: v2). 그래야 폰에 있는 옛 파일이 새 파일로 바뀝니다.
-const VERSION = 'v4';
+const VERSION = 'v5';
 const APP_CACHE = 'sumbi-app-' + VERSION;
 const RUNTIME_CACHE = 'sumbi-runtime';
 
